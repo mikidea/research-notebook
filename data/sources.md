@@ -1,0 +1,26 @@
+# แหล่งข้อมูลที่ตรวจแล้ว
+- PwC 2026 AI Jobs Barometer: ค่าจ้างทักษะ AI สูงกว่า 62% (27 ประเทศ)
+- Upwork Future Workforce Index 2026: +34%/ชม.; งาน AI ซับซ้อน +45% ต่อสัญญา; งาน gen-AI/creative ค่าต่อสัญญา -13%
+- Upwork In-Demand Skills 2026: ทักษะที่ระบุ AI +109%
+- Adobe Express (ก.พ. 2026): 54% ของ gig worker สหรัฐ (1,010 คน) หารายได้จาก AI
+- ไทย: Jobsdb, Fastwork (ตัวอย่างหน้าแรก ไม่ครบ)
+- .NET + AI (28 พ.ย. 2026): Microsoft Learn (.NET AI ecosystem, Agent Framework) ยืนยันชั้นเครื่องมือ MEAI / Semantic Kernel / Agent Framework
+- LinkedIn Skills on the Rise 2026: ประกาศที่ต้อง AI literacy +70% ต่อปี; Stack Overflow ต.ค. 2026: ตลาด dev เล็กลง, AI engineer ว่างนาน 74 วัน (อ่านจากผลค้นหา ไม่ได้เปิดอ่านเต็ม)
+- เงินเดือน .NET ไทย: Jobsdb (ตัวอย่างประกาศ), Monster, rate card ของบริษัทจัดหางาน (ไม่ใช่ข้อมูลทางการ; Payscale ไม่ใช้เพราะไม่น่าเชื่อถือ)
+- ยังไม่ได้ตรวจ: จำนวนประกาศไทยที่ขอ Semantic Kernel / Azure OpenAI
+- งานประจำและงานเสริม (28 พ.ย. 2026, อ่านจากผลค้นหา ไม่ได้เปิดต้นฉบับ): เงินเดือน .NET ไทยจาก Second Talent (บริษัทจัดหาคน ช่วงต่างกันเล็กน้อยระหว่างหน้า), AI engineer จาก Nucamp (ค่าประมาณ), Payscale ไม่ใช้เพราะตัวเลขไม่สอดคล้อง
+- ราคาฟรีแลนซ์ต่างประเทศ: Lemon.io, Fiverr, goLance (แหล่งมีส่วนได้เสีย ไม่ใช่ข้อมูล Upwork)
+- ใบรับรอง: AI-102 ปลดระวาง 30 มิ.ย. 2026 -> AI-103, AZ-204 คู่ AI-200 (Microsoft Tech Community ผ่านผลค้นหา ยังไม่ยืนยันบน Microsoft Learn)
+- ประกาศ .NET + Azure OpenAI / Semantic Kernel: เห็นในประกาศต่างประเทศ (itworks.asia, สิงคโปร์) ส่วน Jobsdb ไทยเห็น AI เป็นบางงาน
+- ยังไม่ได้ตรวจ: ระดับประสบการณ์และเงินเดือนเฉพาะบุคคล, ข้อกำหนดรับงานนอกและ PDPA
+- เงินเดือน SA อาวุโส: ประกาศบน Jobsdb / JobThai / Jobbkk (ตัวอย่างน้อย บางประกาศปี 2025, อ่านจากผลค้นหา)
+- Solution Architect: Michael Page (บริษัทจัดหางาน), TalentUp และ Payscale (เว็บรวมข้อมูล) อาจสูงกว่าตลาดจริง
+- ยังไม่ได้ตรวจ: เงินเดือนและจำนวนปีประสบการณ์เฉพาะบุคคล
+- อายุ 45 ขึ้นไป + ต่อรองที่ทำงานเดิม (28 พ.ย. 2026, อ่านจากผลค้นหา ไม่ได้เปิดต้นฉบับ): Tilleke & Gibbins (non-compete: LPA ม.14/1 + พ.ร.บ.ข้อสัญญาที่ไม่เป็นธรรม, ศาลฎีกา 24 เดือน / 5 ปี กรรมการผู้จัดการ; ลิขสิทธิ์ ม.9 งานลูกจ้างเป็นของลูกจ้างเว้นแต่ตกลงเป็นหนังสือ), Rajah & Tann (ไทยไม่มีกฎหมายอายุในการจ้างงานโดยเฉพาะ), Michael Page ไทย (ageism กังวลสูง รายงานจริงน้อย), Thairath (45–54 ปี 35%, 55–65 ปี 13%; อคติ "เรียนรู้ช้า" — ยังไม่รู้ว่าตัวเลขมาจากบทความไหนแน่)
+- ต่อรอง: The Standard, UMGC, Harvard PON; ฟรีแลนซ์เทียบสัญญาจ้างแรงงาน: Legardy (กรณีเดียว); นโยบายงานเสริม: SHRM, Capterra 2023 (สหรัฐ ไม่ใช่ไทย)
+- ยังไม่ได้ตรวจ: ตัวบท พ.ร.บ.ลิขสิทธิ์ ม.9 ฉบับปัจจุบัน (WIPO Lex / IP Thailand), สถานะร่างแก้ พ.ร.บ.คุ้มครองแรงงาน (วุฒิสภาผ่าน 15 ก.ย. 2025), ข้อมูลอายุเฉพาะสาย IT ไทย, ว่านายจ้างไทยยอมสัญญาที่ปรึกษาแยก / ลดชั่วโมงบ่อยแค่ไหน, PDPA, สัญญาจ้างและเงินเดือนเฉพาะบุคคล
+- Skills บน GitHub (28 พ.ย. 2026; anthropics/skills เปิดอ่านจริง ส่วน repo อื่นอ่านจากผลค้นหา ไม่ได้เปิด repo หรือ SKILL.md): anthropics/skills (ของทางการ; เปิดอ่านจริงผ่าน GitHub API: README, หัว SKILL.md ครบ 19 ตัว, ละเอียด mcp-builder / frontend-design / webapp-testing, LICENSE.txt 5 ตัวเป็น Apache 2.0 — รายละเอียดใน data/skills-github.md), travisvn / BehiSecc / ComposioHQ awesome-claude-skills, rohitg00/awesome-claude-code-toolkit, infrasity-labs/dev-gtm-claude-skills (MIT ตามผลค้นหา), OpenClaudia/openclaudia-skills (69+ skills เป็นคำอ้างของเจ้าของ), Composio blog (best marketing skills)
+- ยังไม่ได้ตรวจ: SKILL.md ของ skills จากผู้เขียนอื่น (infrasity, OpenClaudia ฯลฯ), LICENSE ที่ไม่ได้เปิด, โฟลเดอร์ reference/ และ scripts/, รายได้จริงจากการใช้ skills สาย SEO / การตลาด
+- Claude skills บน Instagram (28 พ.ย. 2026): เคยเห็นคนแจก skills ยังไม่ได้เปิดดูโพสต์จริง จึงไม่ได้ตรวจความน่าเชื่อถือ
+- Claude skills บนโซเชียล (28 พ.ย. 2026, อ่านจากผลค้นหา ไม่ได้เปิดต้นฉบับ): Marketing Oops!, Kapwing, Tella, Skool (ตัดต่อวิดีโอ); BGR, Firecrawl, Composio (ความนิยม); YouMind (คำโฆษณา $16,567 ต่อเดือน ถือเป็นข้ออ้าง); ClawHub (skill ถูกติดธง)
+- ยังไม่ได้ตรวจ: เนื้อหาโพสต์ Instagram จริง, ราคางานตัดต่อวิดีโอในไทย, ต้นฉบับ "120 คำสั่งลัด AI"

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Skills บน GitHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* palette: cool paper, ink, three meaning colors (teal = ลงแรงเอง, indigo = ทรัพย์สินทำงานแทน, slate = ได้รับโอน). layout: one vertical mind-map tree, mobile first */
+:root{
+  color-scheme: light;
+  --bg:#F4F6F8; --chip:#FFFFFF; --line:#C3CDD7; --ink:#14202B; --muted:#4A5968;
+  --pill-bg:#14202B; --pill-fg:#FFFFFF;
+  --t-bg:#E3F4F1; --t-ic:#0F766E; --t-tx:#0B5C55;
+  --i-bg:#ECEAFB; --i-ic:#4338CA; --i-tx:#3730A3;
+  --s-bg:#E8ECF0; --s-ic:#475569; --s-tx:#3B4756;
+  --mark-bg:#FEF08A; --mark-tx:#422006; --mark-ln:#A16207;
+  --font:'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0F1720; --chip:#17212C; --line:#3A4B5F; --ink:#E8EDF2; --muted:#A3B0BD;
+    --pill-bg:#E8EDF2; --pill-fg:#0F1720;
+    --t-bg:#123B38; --t-ic:#5EEAD4; --t-tx:#99F6E4;
+    --i-bg:#2A2866; --i-ic:#A5B4FC; --i-tx:#C7D2FE;
+    --s-bg:#2A3441; --s-ic:#CBD5E1; --s-tx:#CBD5E1;
+    --mark-bg:#4A3B00; --mark-tx:#FEF08A; --mark-ln:#FACC15;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0F1720; --chip:#17212C; --line:#3A4B5F; --ink:#E8EDF2; --muted:#A3B0BD;
+  --pill-bg:#E8EDF2; --pill-fg:#0F1720;
+  --t-bg:#123B38; --t-ic:#5EEAD4; --t-tx:#99F6E4;
+  --i-bg:#2A2866; --i-ic:#A5B4FC; --i-tx:#C7D2FE;
+  --s-bg:#2A3441; --s-ic:#CBD5E1; --s-tx:#CBD5E1;
+    --mark-bg:#4A3B00; --mark-tx:#FEF08A; --mark-ln:#FACC15;
+}
+html{font-size:90%}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;-webkit-text-size-adjust:100%}
+main{max-width:45rem;margin:0 auto;padding:1.75rem 1rem 3rem;display:flex;flex-direction:column;gap:1.25rem}
+h1{margin:0;font-size:1.75rem;line-height:1.3;font-weight:700;text-wrap:balance}
+.lead{margin:0.25rem 0 0;color:var(--muted);font-size:1rem;text-wrap:balance}
+.bar{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center}
+.bar button{font:inherit;font-size:0.875rem;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:62.4375rem;padding:0.5rem 1rem;min-height:3rem;cursor:pointer}
+.bar button:hover{border-color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:0.5rem 0.875rem;margin-left:auto;font-size:0.8125rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:0.375rem}
+.legend i{width:0.75rem;height:0.75rem;border-radius:0.25rem;display:inline-block}
+.k-t{background:var(--t-ic)} .k-i{background:var(--i-ic)} .k-s{background:var(--s-ic)}
+
+details{margin:0}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:0.625rem;min-height:3rem;padding:0.375rem 0.75rem;border-radius:0.75rem;user-select:none;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:0.5rem;height:0.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){summary::before{transition:none}}
+
+.root>summary{background:var(--pill-bg);color:var(--pill-fg);font-size:1.25rem;font-weight:700;width:max-content;max-width:100%;padding:0.5rem 1.375rem 0.5rem 1.125rem;border-radius:62.4375rem}
+.kids{margin:2px 0 0 1.125rem;padding-left:1.25rem;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:0.5rem}
+.kids>details{position:relative}
+.kids>details::before{content:"";position:absolute;left:-1.25rem;top:1.375rem;width:1rem;height:2px;background:var(--line)}
+
+.b>summary{background:var(--bg-c);color:var(--tx-c);flex-wrap:wrap;row-gap:0}
+.b .ttl{font-size:1.0625rem;font-weight:600}
+.b .sub{font-size:0.875rem;opacity:.9}
+.b .tag{margin-left:auto;font-size:0.75rem;font-weight:600;border:1px solid currentColor;border-radius:62.4375rem;padding:0 0.625rem}
+.teal{--bg-c:var(--t-bg);--tx-c:var(--t-tx)}
+.indigo{--bg-c:var(--i-bg);--tx-c:var(--i-tx)}
+.slate{--bg-c:var(--s-bg);--tx-c:var(--s-tx)}
+
+.g>summary{font-size:0.875rem;font-weight:600;color:var(--muted);min-height:3rem}
+ul{list-style:none;margin:0;padding:2px 0 0.375rem 0.75rem;display:flex;flex-wrap:wrap;gap:0.5rem}
+li{background:var(--chip);border:1px solid var(--line);border-radius:62.4375rem;padding:0.25rem 0.875rem;font-size:0.875rem}
+.ch li{background:transparent;border-style:dashed}
+.b.mine>summary{box-shadow:inset 0 0 0 2px var(--mark-ln)}
+li.mine{background:var(--mark-bg);color:var(--mark-tx);border:1px solid var(--mark-ln);font-weight:600}
+li.mine b{font-size:0.75rem;font-weight:600;margin-left:0.5rem;border:1px solid currentColor;border-radius:62.4375rem;padding:0 0.5rem}
+.k-m{background:var(--mark-bg);outline:1px solid var(--mark-ln)}
+li.goal{border:2px solid var(--ink);font-weight:600}
+li.goal b{font-size:12px;font-weight:600;margin-left:8px;border:1px solid currentColor;border-radius:999px;padding:0 8px}
+.k-g{background:transparent;border:2px solid var(--ink)}
+.cmp{display:flex;flex-direction:column;gap:.5rem}
+.opt{background:var(--chip);border:1px solid var(--line);border-radius:.75rem;padding:.625rem .75rem;display:flex;flex-direction:column;gap:.375rem}
+.ot{font-weight:600;font-size:.9375rem}
+ul.m{padding:0}
+ul.m li{font-size:.8125rem;padding:.125rem .625rem;background:transparent}
+h2{margin:0 0 .5rem;font-size:1.125rem;font-weight:600}
+.plain{--bg-c:var(--chip);--tx-c:var(--ink)}
+.b.plain>summary{border:1px solid var(--line)}
+.kids>ul{margin:0}
+.cw>summary{font-size:1.125rem;font-weight:600}
+.cw .cmp{margin-top:.5rem}
+.bar button[aria-pressed="true"]{background:var(--pill-bg);color:var(--pill-fg);border-color:var(--pill-bg)}
+.upd{flex:none;font-size:0.75rem;font-weight:700;line-height:1.5;background:var(--mark-bg);color:var(--mark-tx);border:1px solid var(--mark-ln);border-radius:62.4375rem;padding:0 0.5rem}
+.k-u{background:var(--mark-bg);outline:1px solid var(--mark-ln);border-radius:62.4375rem!important}
+.fo-hide{display:none!important}
+.note{margin:0;font-size:0.8125rem;color:var(--muted);text-wrap:balance}
+@media (min-width:600px){h1{font-size:2rem}}
+
+
+
+
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Skills บน GitHub</h1>
+<p class="lead">อัปเดต 28 พ.ย. 2026 · อ่านจาก repo ทางการ anthropics/skills</p>
+</header>
+
+<div class="bar">
+<button type="button" id="open-all">ขยายทั้งหมด</button>
+<button type="button" id="close-all">ย่อทั้งหมด</button>
+<button type="button" id="focus-toggle" aria-pressed="false">เฉพาะที่สนใจ</button>
+<div class="legend" aria-label="คำอธิบายสี">
+<span><i class="k-u"></i>ใหม่ / อัปเดต 28 พ.ย. 2026</span>
+</div>
+</div>
+
+<details class="root" id="summary" data-focus>
+<summary>ข้อสรุป</summary>
+<div class="kids">
+<ul><li>skills คือชุดคำสั่งสำเร็จรูปในไฟล์ SKILL.md ที่ Claude Code โหลดไปทำตาม ช่วยประหยัดเวลาและทำให้ผลงานออกมาสม่ำเสมอ</li><li>repo ทางการมี 19 skills ครอบคลุมเอกสาร เว็บ งานศิลป์ และเครื่องมือสำหรับนักพัฒนา ตัวที่เปิดตรวจใบอนุญาตแล้วเป็น Apache 2.0</li><li>skill ไม่ได้ทำเงินเอง แต่ช่วยให้รับงานได้เร็วขึ้น ตัวที่ตรงงานพัฒนามากที่สุดคือ mcp-builder, frontend-design และ webapp-testing</li><li>ก่อนติดตั้งของผู้เขียนอื่น ให้อ่าน SKILL.md และโฟลเดอร์ scripts/ เสมอ</li></ul>
+</div>
+</details>
+
+<details class="root" id="what">
+<summary>skills คืออะไร</summary>
+<div class="kids">
+<details class="b plain">
+<summary><span class="ttl">หน้าตาและการติดตั้ง</span></summary>
+<div class="kids"><ul><li>แต่ละ skill เป็นโฟลเดอร์ที่มี SKILL.md (หัวไฟล์ระบุ name กับ description) บางตัวมี reference/ และ scripts/ เพิ่ม</li><li>Claude Code ค้นหา skills จาก .claude/skills/ ในโปรเจกต์ หรือในโฟลเดอร์ของผู้ใช้</li><li>ติดตั้งชุดทางการ: /plugin marketplace add anthropics/skills แล้วเลือกติดตั้ง หรือ /plugin install document-skills@anthropic-agent-skills และ example-skills@anthropic-agent-skills</li><li>ตัวอย่างในโปรเจกต์นี้: .claude/skills/end-work ทำงานปิดวันครบชุดเมื่อพิมพ์ "ปิดงาน"</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">ได้อะไร</span></summary>
+<div class="kids"><ul><li>ไม่ต้องเขียนคำสั่งยาวซ้ำทุกครั้ง</li><li>ได้ความสามารถเฉพาะทาง เช่น สร้างไฟล์ Word / Excel / PowerPoint / PDF</li><li>ผลออกมาสม่ำเสมอเพราะทำตามขั้นตอนเดิม และแชร์กับทีมผ่าน repo ได้</li></ul></div>
+</details>
+</div>
+</details>
+
+<details class="root" id="official">
+<summary>19 skills ใน repo ทางการ</summary>
+<div class="kids">
+<details class="b teal">
+<summary><span class="ttl">เอกสาร</span><span class="tag">docx · pdf · pptx · xlsx</span></summary>
+<div class="kids"><ul><li>docx: สร้าง อ่าน แก้ไฟล์ Word (ไฟล์ docx คือ ZIP ของ XML)</li><li>pptx: สร้างและแก้สไลด์ PowerPoint</li><li>xlsx: ตารางคำนวณ ใช้ openpyxl กับ pandas</li><li>pdf: อ่าน ตัด รวม เติมฟอร์ม และ OCR</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">เขียนงาน</span></summary>
+<div class="kids"><ul><li>doc-coauthoring: เขียนเอกสารร่วมกัน 3 ขั้น คือรวบรวมบริบท ปรับโครง ทดสอบกับผู้อ่าน</li><li>internal-comms: สื่อสารภายใน เช่น 3P update, newsletter, FAQ, รายงานเหตุการณ์</li></ul></div>
+</details>
+<details class="b teal">
+<summary><span class="ttl">เว็บและออกแบบ</span><span class="tag">ใช้ได้ทันที</span></summary>
+<div class="kids"><ul><li>frontend-design: ออกแบบ UI ให้มีเอกลักษณ์</li><li>web-artifacts-builder: artifact ซับซ้อนด้วย React, Tailwind, shadcn/ui รวมเป็น HTML ไฟล์เดียว</li><li>webapp-testing: ทดสอบเว็บด้วย Playwright</li><li>theme-factory: 10 ธีมสี / ฟอนต์สำเร็จรูป</li><li>brand-guidelines: สไตล์แบรนด์ Anthropic</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">สร้างงานศิลป์</span></summary>
+<div class="kids"><ul><li>algorithmic-art: generative art ด้วย p5.js</li><li>canvas-design: โปสเตอร์ / งานออกแบบเป็น png หรือ pdf</li><li>slack-gif-creator: GIF สำหรับ Slack</li></ul></div>
+</details>
+<details class="b teal">
+<summary><span class="ttl">นักพัฒนา</span><span class="tag">ใช้ได้ทันที</span></summary>
+<div class="kids"><ul><li>mcp-builder: คู่มือสร้าง MCP server</li><li>claude-api: อ้างอิง Claude API / SDK (model id, ราคา, streaming, tool use, caching)</li></ul></div>
+</details>
+<details class="b indigo">
+<summary><span class="ttl">สร้างและปรับปรุง skill</span><span class="tag">ต่อยอดได้</span></summary>
+<div class="kids"><ul><li>skill-creator: สร้าง skill และวัดผล</li><li>academy-guide: แนะนำคอร์สเรียนใช้ Claude</li><li>discernment-nudge: ถามคำถามตามท้ายคำตอบให้ผู้ใช้ตรวจข้อเท็จจริง</li></ul></div>
+</details>
+<p class="note">จัดกลุ่มโดย Claude จากหัว SKILL.md · repo ระบุว่าเป็นตัวอย่างเพื่อการเรียนรู้ ต้องทดสอบเองก่อนใช้งานจริง</p>
+</div>
+</details>
+
+<details class="root" id="mine" data-focus>
+<summary>ตัวที่ใช้กับงานพัฒนาได้</summary>
+<div class="kids">
+<details class="b teal">
+<summary><span class="ttl">mcp-builder</span><span class="tag">งานเชื่อมระบบ</span></summary>
+<div class="kids"><ul><li>4 ขั้น: ศึกษาและวางแผน, เขียนโค้ด, ทบทวนและทดสอบ, เขียนชุดประเมิน</li><li>แนะนำ TypeScript เป็นหลัก รองรับ Python (FastMCP)</li><li>เซิร์ฟเวอร์ระยะไกลใช้ Streamable HTTP แบบ stateless JSON ส่วนในเครื่องใช้ stdio</li><li>SDK TypeScript v2 เป็นรุ่นเสถียรปัจจุบัน v1 รับแค่แก้บั๊ก อย่าปนกัน</li><li>ออกแบบ tool: ชื่อมี prefix ชัด, ผลลัพธ์กรอง / แบ่งหน้าได้, error บอกทางแก้, ใส่ annotation เช่น readOnlyHint</li><li>ทดสอบด้วย npx @modelcontextprotocol/inspector</li><li>ชุดประเมิน: คำถาม 10 ข้อที่ต้องเรียกหลาย tool, อ่านอย่างเดียว, ตอบตรวจได้ชัด</li></ul><p class="note">โยงกับงานเชื่อมระบบ เป็นการประเมินของ Claude ไม่มีข้อมูลตลาดรองรับ</p></div>
+</details>
+<details class="b indigo">
+<summary><span class="ttl">frontend-design</span><span class="tag">ทำเว็บ</span></summary>
+<div class="kids"><ul><li>เลือกจุดยืนเฉพาะกับโจทย์ ไม่ใช้ค่าเริ่มต้นที่ดูเหมือนงานสร้างอัตโนมัติ</li><li>ขั้นตอน: วางแผนสี 4–6 ค่า ฟอนต์ เลย์เอาต์ แล้วตรวจกับโจทย์ ค่อยลงมือ แล้ววิจารณ์ตัวเอง</li><li>ลายที่ถือว่าจำเจ เช่น พื้นครีมกับ serif สีส้มดินเผา, พื้นดำกับเขียวสะท้อนแสง, การ์ดมุมโค้งเหมือนกันหมด</li><li>มาตรฐานขั้นต่ำ: ใช้ได้บนมือถือ, focus เห็นชัด, เคารพ reduced motion, บรรทัดไม่ยาวเกินราว 80 ตัวอักษร</li></ul></div>
+</details>
+<details class="b slate">
+<summary><span class="ttl">webapp-testing</span><span class="tag">ทดสอบเว็บ</span></summary>
+<div class="kids"><ul><li>เขียนสคริปต์ Playwright (Python) รัน chromium แบบ headless</li><li>scripts/with_server.py เปิดเซิร์ฟเวอร์ให้ก่อนรัน เปิดได้หลายตัว</li><li>หน้า static อ่าน HTML หา selector ได้เลย หน้า dynamic ต้องรอ networkidle ก่อน แล้วถ่ายภาพหรืออ่าน DOM</li><li>รันสคริปต์ด้วย --help ก่อน ไม่อ่านซอร์สถ้าไม่จำเป็น</li></ul></div>
+</details>
+</div>
+</details>
+
+<details class="root" id="income">
+<summary>ใช้หารายได้เสริม</summary>
+<div class="kids">
+<details class="b indigo">
+<summary><span class="ttl">ชุดสาย SEO / การตลาด</span><span class="tag">ต่อยอดได้</span></summary>
+<div class="kids"><ul><li><a href="https://github.com/infrasity-labs/dev-gtm-claude-skills">infrasity-labs/dev-gtm-claude-skills</a>: SEO / GEO การตลาดสาย developer มี pipeline เขียนบทความ (MIT ตามผลค้นหา)</li><li><a href="https://github.com/OpenClaudia/openclaudia-skills/wiki">OpenClaudia</a>: อ้างว่ามี 69+ skills เช่น SEO audit, copywriting, content brief</li><li><a href="https://composio.dev/blog/best-marketing-skills">Composio</a>: บทความรวม marketing skills</li></ul><p class="note">ข้อมูลเป็นคำอ้างของเจ้าของ repo ยังไม่ได้เปิดอ่าน SKILL.md ของตัวเหล่านี้</p></div>
+</details>
+<details class="b teal">
+<summary><span class="ttl">ทางใช้หารายได้</span><span class="tag">ใช้ได้ทันที</span></summary>
+<div class="kids"><ul><li>รับทำ MCP / เชื่อมระบบ ด้วย mcp-builder</li><li>ทำเว็บให้ธุรกิจเล็ก ด้วย frontend-design แล้วทดสอบด้วย webapp-testing</li><li>ส่งเอกสารและสไลด์ให้ลูกค้า ด้วยชุด docx / pptx</li><li>เขียนบทความเทคนิค ด้วยชุด SEO</li></ul><p class="note">เป็นการประเมินของ Claude ไม่พบข้อมูลรายได้จริงจากการใช้ skills ใดๆ</p></div>
+</details>
+</div>
+</details>
+
+<details class="root" id="social">
+<summary>ที่เห็นบนโซเชียล<span class="upd">ใหม่</span></summary>
+<div class="kids">
+<details class="b teal">
+<summary><span class="ttl">เรื่องที่เห็นบ่อย: ตัดต่อวิดีโอด้วย Claude</span></summary>
+<div class="kids"><ul><li>บทความภาษาไทย: <a href="https://www.marketingoops.com/?p=364774">Marketing Oops!</a> สอนตั้งค่า Claude Code ให้ใส่ซับไทยและทำโมชั่นกราฟิก</li><li>ชุด skill โอเพนซอร์สสำหรับวิดีโอ: <a href="https://www.tella.com/skills">Tella</a> (ตัดช่วงเงียบ ทำคลิปไฮไลต์ เพิ่มซูม)</li><li>บทสอน: <a href="https://www.kapwing.com/resources/how-to-edit-videos-with-claude-code-free-ai-video-editing-skill/">Kapwing</a></li><li>ผู้ใช้รายงาน: คุณภาพภาพอาจลดตอน render ต้องสั่งให้คงความละเอียดต้นฉบับ และซับต้องตรวจแก้เอง</li><li>“120 คำสั่งลัด AI” ที่เห็นบนโซเชียล: ยังไม่พบต้นฉบับ น่าจะเป็นชุดคำสั่ง (prompt) ไม่ใช่ SKILL.md (การประเมินของ Claude)</li></ul><p class="note">รู้เนื้อหาโพสต์บน Instagram แค่หน้าปกจากภาพหน้าจอ ไม่ได้เปิดดูโพสต์ · ผลค้นหาไม่ยืนยันว่าทุกเครื่องมือฟรีทั้งหมด ตรวจเงื่อนไขของแต่ละตัวก่อนใช้</p></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">ที่ถูกพูดถึงมากโดยรวม</span></summary>
+<div class="kids"><ul><li>ออกแบบเว็บ (frontend-design) ถูกเรียกว่าเป็นหมวดยอดนิยมที่สุด</li><li>สเปรดชีต (xlsx), ทดสอบเว็บด้วย Playwright, งาน content / SEO, browser automation</li><li>skill สร้าง MCP server ก็อยู่ในลิสต์ที่ค้นเจอ</li></ul><p class="note">อ่านจากบทความรวมลิสต์ (<a href="https://www.bgr.com/2277516/claude-users-say-these-are-most-useful-skills/">BGR</a>, <a href="https://firecrawl.dev/blog/best-claude-code-skills">Firecrawl</a>) ใช้เกณฑ์และวันที่ต่างกัน หลายหน้าเป็นเว็บการตลาด ตัวเลขติดตั้งและดาวยังไม่ได้ตรวจกับต้นทาง</p></div>
+</details>
+<details class="b slate">
+<summary><span class="ttl">คำโฆษณารายได้ในโพสต์</span><span class="tag">ระวัง</span></summary>
+<div class="kids"><ul><li>ปกโพสต์ที่เห็นมีข้อความแนว “= $600/day” (ยังไม่ได้ตรวจว่าจริงหรือไม่)</li><li>กรณีที่ค้นเจอ: ช่อง Shorts “$16,567 ต่อเดือน” คำนวณจากสมมติฐานว่ามีราว 4 ล้านวิวต่อเดือน (<a href="https://youmind.com/landing/x-viral-articles/claude-youtube-clipping-automation-workflow">YouMind</a>)</li><li>แหล่งอื่นรายงานว่าประมาณการรายได้จากแพลตฟอร์มของช่องนั้นราว $200 ต่อเดือน</li><li>คู่มือนั้นเองบอกว่าเงินจริงมาจากข้อเสนอหลังบ้าน ไม่ใช่ยอดวิว</li><li>skill บางตัวถูกติดธงว่าน่าสงสัย (<a href="https://clawhub.ai/g4dr/ai-documentary-explainer-factory">ClawHub</a>) อ่านโค้ดก่อนติดตั้ง</li></ul><p class="note">ตัวเลขรายได้เป็นตัวอย่างโฆษณา ยังพิสูจน์ไม่ได้ · ไม่พบประกาศเตือนจาก Anthropic หรือหน่วยงานคุ้มครองผู้บริโภคโดยตรงในผลค้นหานี้ (ไม่ได้แปลว่าไม่มี) · ดูกิ่ง “ข้อควรระวัง” ในหน้านี้</p></div>
+</details>
+<details class="b indigo">
+<summary><span class="ttl">ทางใช้หารายได้</span><span class="tag">ต่อยอดได้</span></summary>
+<div class="kids"><ul><li>รับตัดต่อ / ทำคลิปสั้นให้ธุรกิจเล็ก โดยใช้ทักษะสคริปต์และ FFmpeg ช่วย</li><li>ทำเป็นบริการรายเดือนแทนงานครั้งเดียว</li></ul><p class="note">เป็นการประเมินของ Claude ยังไม่ได้ค้นราคางานตัดต่อวิดีโอบน Fastwork หรือข้อมูลตลาดไทย</p></div>
+</details>
+</div>
+</details>
+
+<details class="root" id="care">
+<summary>ข้อควรระวัง</summary>
+<div class="kids">
+<ul><li>skill ของผู้เขียนอื่นคือคำสั่งและโค้ดที่ Claude จะทำตาม อ่าน SKILL.md และ scripts/ ก่อนติดตั้ง</li><li>รายการรวมที่อ้างว่ามี skills เกือบหมื่นตัวส่วนใหญ่ดูเหมือนสร้างอัตโนมัติ คุณภาพไม่แน่นอน</li><li>ไม่ใช้ข้อมูลลูกค้าหรือความลับบริษัทกับ skill ที่ไม่รู้ที่มา (การประเมินของ Claude)</li><li>ถ้าใช้รับงานเสริม ตรวจสัญญาจ้างเรื่องงานนอกและลิขสิทธิ์ก่อน</li></ul>
+<details class="b slate">
+<summary><span class="ttl">skills จากโซเชียล (Instagram ฯลฯ)</span><span class="tag">ระวัง</span></summary>
+<div class="kids"><ul><li>ใช้เป็นแหล่งไอเดียเท่านั้น ไม่ใช่แหล่งติดตั้ง</li><li>โพสต์ภาพ / วิดีโอมักเล่าไอเดีย ไม่ใช่ไฟล์ SKILL.md ครบชุด (การประเมินของ Claude)</li><li>ชื่อบัญชีที่มีคำว่า Claude หรือ skills ไม่ได้แปลว่าเป็นของ Anthropic ของทางการอยู่ที่ github.com/anthropics/skills</li><li>ถ้าโพสต์ให้คอมเมนต์เพื่อรับลิงก์ ให้ตรวจปลายทางเองก่อนกด และไม่กรอกข้อมูลส่วนตัว</li><li>เจอ skill ที่สนใจ ให้หาต้นฉบับบน GitHub มาเทียบ ดูผู้เขียนและวันที่แก้ล่าสุด</li><li>อ่าน SKILL.md และ scripts/ ทุกบรรทัดก่อนติดตั้ง ห้ามก๊อปคำสั่งจากแคปชันไปรันทันที</li><li>ข้อมูลที่เล่าต่อกันมักตกหล่นหรือล้าสมัย ในโน้ตนี้เองเคยเขียนชื่อ mcp-server ผิด ที่ถูกคือ mcp-builder</li></ul><p class="note">ยังไม่ได้เปิดดูโพสต์หรือบัญชีใน Instagram ที่พบ รู้แค่ชื่อบัญชีจากภาพหน้าจอ จึงไม่ได้ประเมินว่าบัญชีไหนน่าเชื่อถือ</p></div>
+</details>
+</div>
+</details>
+
+<details class="root" id="unchecked">
+<summary>ยังไม่ได้ตรวจ<span class="upd">อัปเดต</span></summary>
+<div class="kids">
+<ul><li>SKILL.md ของ skills จากผู้เขียนอื่น (infrasity-labs, OpenClaudia)</li><li>LICENSE.txt ของ skills ทางการที่ไม่ได้เปิด (เปิดแล้ว 5 ตัว: docx, pdf, frontend-design, mcp-builder, skill-creator)</li><li>โฟลเดอร์ reference/ และ scripts/ ของแต่ละ skill (อ่านแค่ SKILL.md)</li><li>รายได้จริงจากการใช้ skills</li><li>เนื้อหาและความน่าเชื่อถือของบัญชี Instagram ที่พบ (ยังไม่ได้เปิดดู)</li><li>ราคางานตัดต่อวิดีโอบน Fastwork และตลาดไทย</li><li>ต้นฉบับของโพสต์ “120 คำสั่งลัด AI”</li></ul>
+</div>
+</details>
+
+<details class="root" id="sources">
+<summary>แหล่งข้อมูล<span class="upd">อัปเดต</span></summary>
+<div class="kids">
+<ul><li><a href="https://github.com/anthropics/skills">GitHub: anthropics/skills</a> (อ่านผ่าน GitHub API 28 พ.ย. 2026)</li><li><a href="https://github.com/travisvn/awesome-claude-skills">travisvn/awesome-claude-skills</a></li><li><a href="https://github.com/BehiSecc/awesome-claude-skills">BehiSecc/awesome-claude-skills</a></li><li><a href="https://github.com/ComposioHQ/awesome-claude-skills">ComposioHQ/awesome-claude-skills</a></li><li><a href="https://github.com/rohitg00/awesome-claude-code-toolkit">rohitg00/awesome-claude-code-toolkit</a></li><li><a href="https://github.com/infrasity-labs/dev-gtm-claude-skills">infrasity-labs/dev-gtm-claude-skills</a></li><li><a href="https://github.com/OpenClaudia/openclaudia-skills/wiki">OpenClaudia skills</a></li><li><a href="https://composio.dev/blog/best-marketing-skills">Composio: Best marketing skills</a></li><li><a href="https://www.marketingoops.com/?p=364774">Marketing Oops!: ใช้ Claude ตัดต่อวิดีโอ</a></li><li><a href="https://www.kapwing.com/resources/how-to-edit-videos-with-claude-code-free-ai-video-editing-skill/">Kapwing: edit videos with Claude Code</a></li><li><a href="https://www.tella.com/skills">Tella: Claude Code skills for video</a></li><li><a href="https://www.bgr.com/2277516/claude-users-say-these-are-most-useful-skills/">BGR: most useful Claude skills</a></li><li><a href="https://firecrawl.dev/blog/best-claude-code-skills">Firecrawl: best Claude Code skills</a></li><li><a href="https://youmind.com/landing/x-viral-articles/claude-youtube-clipping-automation-workflow">YouMind: YouTube clipping $16,000 a month (คำโฆษณา)</a></li><li><a href="https://clawhub.ai/g4dr/ai-documentary-explainer-factory">ClawHub: skill ที่ถูกติดธง</a></li></ul>
+</div>
+</details>
+
+</main>
+<script>
+(function(){
+  var MARK='.mine,.goal,[data-focus]';
+  function setAll(open){
+    document.querySelectorAll('details').forEach(function(d){
+      d.open=open;
+    });
+  }
+  document.getElementById('open-all').addEventListener('click',function(){setAll(true);});
+  document.getElementById('close-all').addEventListener('click',function(){setAll(false);});
+
+  // โหมดเฉพาะที่สนใจ: คงไว้เฉพาะกิ่งที่มี จุดเน้น / เป้าหมาย หรือติด data-focus
+  var btn=document.getElementById('focus-toggle');
+  var saved=null;
+  function applyFocus(on){
+    var all=document.querySelectorAll('main details');
+    if(on){
+      saved=[];
+      all.forEach(function(d){
+        saved.push([d,d.open]);
+        var keep=d.closest('[data-focus]')||d.querySelector(MARK);
+        if(keep){d.open=true;}else{d.classList.add('fo-hide');}
+      });
+      document.querySelectorAll('main li').forEach(function(li){
+        if(li.closest('[data-focus]'))return;
+        if(!li.matches('.mine,.goal'))li.classList.add('fo-hide');
+      });
+    }else{
+      document.querySelectorAll('.fo-hide').forEach(function(e){e.classList.remove('fo-hide');});
+      if(saved){saved.forEach(function(x){x[0].open=x[1];});}
+      saved=null;
+    }
+    btn.setAttribute('aria-pressed',on?'true':'false');
+  }
+  btn.addEventListener('click',function(){
+    applyFocus(btn.getAttribute('aria-pressed')!=='true');
+  });
+  function openHash(){
+    var id=decodeURIComponent((location.hash||'').slice(1));
+    if(!id)return;
+    var d=document.getElementById(id);
+    if(d&&d.tagName==='DETAILS'){
+      for(var p=d;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}
+      d.scrollIntoView({block:'start'});
+    }
+  }
+  window.addEventListener('hashchange',openHash);
+  openHash();
+})();
+</script>
+</body>
+</html>

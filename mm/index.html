@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>แผนที่รายได้</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* palette: cool paper, ink, three meaning colors (teal = ลงแรงเอง, indigo = ทรัพย์สินทำงานแทน, slate = ได้รับโอน). layout: one vertical mind-map tree, mobile first */
+:root{
+  color-scheme: light;
+  --bg:#F4F6F8; --chip:#FFFFFF; --line:#C3CDD7; --ink:#14202B; --muted:#4A5968;
+  --pill-bg:#14202B; --pill-fg:#FFFFFF;
+  --t-bg:#E3F4F1; --t-ic:#0F766E; --t-tx:#0B5C55;
+  --i-bg:#ECEAFB; --i-ic:#4338CA; --i-tx:#3730A3;
+  --s-bg:#E8ECF0; --s-ic:#475569; --s-tx:#3B4756;
+  --mark-bg:#FEF08A; --mark-tx:#422006; --mark-ln:#A16207;
+  --font:'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0F1720; --chip:#17212C; --line:#3A4B5F; --ink:#E8EDF2; --muted:#A3B0BD;
+    --pill-bg:#E8EDF2; --pill-fg:#0F1720;
+    --t-bg:#123B38; --t-ic:#5EEAD4; --t-tx:#99F6E4;
+    --i-bg:#2A2866; --i-ic:#A5B4FC; --i-tx:#C7D2FE;
+    --s-bg:#2A3441; --s-ic:#CBD5E1; --s-tx:#CBD5E1;
+    --mark-bg:#4A3B00; --mark-tx:#FEF08A; --mark-ln:#FACC15;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0F1720; --chip:#17212C; --line:#3A4B5F; --ink:#E8EDF2; --muted:#A3B0BD;
+  --pill-bg:#E8EDF2; --pill-fg:#0F1720;
+  --t-bg:#123B38; --t-ic:#5EEAD4; --t-tx:#99F6E4;
+  --i-bg:#2A2866; --i-ic:#A5B4FC; --i-tx:#C7D2FE;
+  --s-bg:#2A3441; --s-ic:#CBD5E1; --s-tx:#CBD5E1;
+    --mark-bg:#4A3B00; --mark-tx:#FEF08A; --mark-ln:#FACC15;
+}
+html{font-size:90%}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;-webkit-text-size-adjust:100%}
+main{max-width:45rem;margin:0 auto;padding:1.75rem 1rem 3rem;display:flex;flex-direction:column;gap:1.25rem}
+h1{margin:0;font-size:1.75rem;line-height:1.3;font-weight:700;text-wrap:balance}
+.lead{margin:0.25rem 0 0;color:var(--muted);font-size:1rem;text-wrap:balance}
+.bar{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center}
+.bar button{font:inherit;font-size:0.875rem;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:62.4375rem;padding:0.5rem 1rem;min-height:3rem;cursor:pointer}
+.bar button:hover{border-color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:0.5rem 0.875rem;margin-left:auto;font-size:0.8125rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:0.375rem}
+.legend i{width:0.75rem;height:0.75rem;border-radius:0.25rem;display:inline-block}
+.k-t{background:var(--t-ic)} .k-i{background:var(--i-ic)} .k-s{background:var(--s-ic)}
+
+details{margin:0}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:0.625rem;min-height:3rem;padding:0.375rem 0.75rem;border-radius:0.75rem;user-select:none;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:0.5rem;height:0.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){summary::before{transition:none}}
+
+.root>summary{background:var(--pill-bg);color:var(--pill-fg);font-size:1.25rem;font-weight:700;width:max-content;max-width:100%;padding:0.5rem 1.375rem 0.5rem 1.125rem;border-radius:62.4375rem}
+.kids{margin:2px 0 0 1.125rem;padding-left:1.25rem;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:0.5rem}
+.kids>details{position:relative}
+.kids>details::before{content:"";position:absolute;left:-1.25rem;top:1.375rem;width:1rem;height:2px;background:var(--line)}
+
+.b>summary{background:var(--bg-c);color:var(--tx-c);flex-wrap:wrap;row-gap:0}
+.b .ttl{font-size:1.0625rem;font-weight:600}
+.b .sub{font-size:0.875rem;opacity:.9}
+.b .tag{margin-left:auto;font-size:0.75rem;font-weight:600;border:1px solid currentColor;border-radius:62.4375rem;padding:0 0.625rem}
+.teal{--bg-c:var(--t-bg);--tx-c:var(--t-tx)}
+.indigo{--bg-c:var(--i-bg);--tx-c:var(--i-tx)}
+.slate{--bg-c:var(--s-bg);--tx-c:var(--s-tx)}
+
+.g>summary{font-size:0.875rem;font-weight:600;color:var(--muted);min-height:3rem}
+ul{list-style:none;margin:0;padding:2px 0 0.375rem 0.75rem;display:flex;flex-wrap:wrap;gap:0.5rem}
+li{background:var(--chip);border:1px solid var(--line);border-radius:62.4375rem;padding:0.25rem 0.875rem;font-size:0.875rem}
+.ch li{background:transparent;border-style:dashed}
+.b.mine>summary{box-shadow:inset 0 0 0 2px var(--mark-ln)}
+li.mine{background:var(--mark-bg);color:var(--mark-tx);border:1px solid var(--mark-ln);font-weight:600}
+li.mine b{font-size:0.75rem;font-weight:600;margin-left:0.5rem;border:1px solid currentColor;border-radius:62.4375rem;padding:0 0.5rem}
+.k-m{background:var(--mark-bg);outline:1px solid var(--mark-ln)}
+li.goal{border:2px solid var(--ink);font-weight:600}
+li.goal b{font-size:12px;font-weight:600;margin-left:8px;border:1px solid currentColor;border-radius:999px;padding:0 8px}
+.k-g{background:transparent;border:2px solid var(--ink)}
+.cmp{display:flex;flex-direction:column;gap:.5rem}
+.opt{background:var(--chip);border:1px solid var(--line);border-radius:.75rem;padding:.625rem .75rem;display:flex;flex-direction:column;gap:.375rem}
+.ot{font-weight:600;font-size:.9375rem}
+ul.m{padding:0}
+ul.m li{font-size:.8125rem;padding:.125rem .625rem;background:transparent}
+h2{margin:0 0 .5rem;font-size:1.125rem;font-weight:600}
+.plain{--bg-c:var(--chip);--tx-c:var(--ink)}
+.b.plain>summary{border:1px solid var(--line)}
+.kids>ul{margin:0}
+.cw>summary{font-size:1.125rem;font-weight:600}
+.cw .cmp{margin-top:.5rem}
+.bar button[aria-pressed="true"]{background:var(--pill-bg);color:var(--pill-fg);border-color:var(--pill-bg)}
+.upd{flex:none;font-size:0.75rem;font-weight:700;line-height:1.5;background:var(--mark-bg);color:var(--mark-tx);border:1px solid var(--mark-ln);border-radius:62.4375rem;padding:0 0.5rem}
+.k-u{background:var(--mark-bg);outline:1px solid var(--mark-ln);border-radius:62.4375rem!important}
+.fo-hide{display:none!important}
+.note{margin:0;font-size:0.8125rem;color:var(--muted);text-wrap:balance}
+@media (min-width:600px){h1{font-size:2rem}}
+
+
+
+
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>รายได้มาจากไหน</h1>
+</header>
+
+<div class="bar">
+<button type="button" id="open-all">ขยายทั้งหมด</button>
+<button type="button" id="close-all">ย่อทั้งหมด</button>
+<button type="button" id="focus-toggle" aria-pressed="false">เฉพาะที่สนใจ</button>
+<div class="legend" aria-label="คำอธิบายสี">
+<span><i class="k-t"></i>ลงแรงเอง</span>
+<span><i class="k-i"></i>ทรัพย์สินทำงานแทน</span>
+<span><i class="k-s"></i>ได้รับโอน</span>
+<span><i class="k-m"></i>จุดเน้น</span>
+<span><i class="k-g"></i>เป้าหมาย</span>
+<span><i class="k-u"></i>ใหม่ / อัปเดต 28 พ.ย. 2026</span>
+</div>
+</div>
+
+<details class="root">
+<summary>รายได้</summary>
+<div class="kids">
+
+<details class="b teal mine">
+<summary><span class="ttl">การจ้างงาน</span><span class="tag">ลงแรงเอง</span></summary>
+<div class="kids">
+<details class="g"><summary>ตัวอย่างรายได้</summary>
+<ul><li class="mine">เงินเดือน<b>จุดเน้น</b></li><li>ค่าจ้างรายชั่วโมง</li><li>โบนัส</li><li>คอมมิชชัน</li><li>ทิป</li></ul></details>
+<details class="g ch"><summary>ช่องทาง</summary>
+<ul><li>สมัครงานประจำกับองค์กร</li><li>งานพาร์ทไทม์ / งานชั่วคราว</li></ul></details>
+</div>
+</details>
+
+<details class="b teal">
+<summary><span class="ttl">งานอิสระและธุรกิจ</span><span class="tag">ลงแรงเอง</span></summary>
+<div class="kids">
+<details class="g"><summary>ตัวอย่างรายได้</summary>
+<ul><li>ฟรีแลนซ์</li><li>ขายสินค้าและบริการ</li><li>งาน gig ผ่านแอป</li><li>ธุรกิจของตัวเอง</li><li class="goal">คอนเทนต์ด้วย AI<b>เป้าหมาย</b></li><li class="goal">แชตบอต / automation<b>เป้าหมาย</b></li><li class="goal">แอปเครื่องมือ AI<b>เป้าหมาย</b></li></ul></details>
+<details class="g ch"><summary>ช่องทาง</summary>
+<ul><li>รับงานตรงจากลูกค้า</li><li>แพลตฟอร์มรับงานออนไลน์</li><li>ร้านค้าออนไลน์ / marketplace</li><li>หน้าร้านจริง</li></ul></details>
+</div>
+</details>
+
+<details class="b indigo">
+<summary><span class="ttl">ทรัพย์สิน</span><span class="tag">ทรัพย์สินทำงานแทน</span></summary>
+<div class="kids">
+<details class="g"><summary>ตัวอย่างรายได้</summary>
+<ul><li>ดอกเบี้ย</li><li>เงินปันผล</li><li>กำไรจากการขายสินทรัพย์ (ไม่ต่อเนื่อง)</li><li>ค่าเช่า</li></ul></details>
+<details class="g ch"><summary>ช่องทาง</summary>
+<ul><li>ธนาคาร</li><li>ตลาดหลักทรัพย์ / กองทุน</li><li>อสังหาริมทรัพย์</li></ul></details>
+</div>
+</details>
+
+<details class="b indigo">
+<summary><span class="ttl">ทรัพย์สินทางปัญญา</span><span class="tag">ทรัพย์สินทำงานแทน</span></summary>
+<div class="kids">
+<details class="g"><summary>ตัวอย่างรายได้</summary>
+<ul><li>ค่าลิขสิทธิ์</li><li>รายได้จากคอนเทนต์</li><li>ค่าอนุญาตใช้งาน (license)</li><li class="goal">เทมเพลต / คอร์ส / อีบุ๊ก<b>เป้าหมาย</b></li></ul></details>
+<details class="g ch"><summary>ช่องทาง</summary>
+<ul><li>แพลตฟอร์มวิดีโอและพอดแคสต์</li><li>ขายผลงานดิจิทัล (อีบุ๊ก คอร์ส)</li><li>อนุญาตให้ผู้อื่นใช้ผลงาน</li></ul></details>
+</div>
+</details>
+
+<details class="b slate">
+<summary><span class="ttl">เงินโอนและสวัสดิการ</span><span class="tag">ได้รับโอน</span></summary>
+<div class="kids">
+<details class="g"><summary>ตัวอย่างรายได้</summary>
+<ul><li>บำนาญ</li><li>เงินช่วยเหลือจากรัฐ</li><li>เงินจากมรดกหรือทรัสต์</li></ul></details>
+<details class="g ch"><summary>ช่องทาง</summary>
+<ul><li>ระบบของรัฐ</li></ul></details>
+</div>
+</details>
+
+</div>
+</details>
+
+<details class="cw" data-focus>
+<summary>เทียบตัวเลือกรายได้เสริมจาก AI</summary>
+<div class="cmp">
+<div class="opt"><div class="ot">รับงานวางระบบ automation / แชตบอตให้ธุรกิจเล็ก</div><ul class="m"><li>ตรงทักษะ: สูง</li><li>ได้เงินครั้งแรก: เร็ว</li><li>ต้นทุน: ต่ำ</li><li>โตต่อ: กลาง</li></ul></div>
+<div class="opt"><div class="ot">ฟรีแลนซ์ .NET โดยใช้ Claude เร่งงาน</div><ul class="m"><li>ตรงทักษะ: สูงสุด</li><li>ได้เงินครั้งแรก: เร็วสุด</li><li>ต้นทุน: ต่ำ</li><li>โตต่อ: ต่ำ (ขายเวลา)</li></ul></div>
+<div class="opt"><div class="ot">คอร์ส / คอนเทนต์สอนใช้ Claude สำหรับสาย dev</div><ul class="m"><li>ตรงทักษะ: สูง</li><li>ได้เงินครั้งแรก: ช้า</li><li>ต้นทุน: ต่ำ</li><li>โตต่อ: สูง</li></ul></div>
+<div class="opt"><div class="ot">แอป / เครื่องมือ AI แบบสมัครสมาชิก</div><ul class="m"><li>ตรงทักษะ: สูง</li><li>ได้เงินครั้งแรก: ช้าสุด</li><li>ต้นทุน: กลาง</li><li>โตต่อ: สูงสุด</li></ul></div>
+</div>
+<p class="note">ประเมินเบื้องต้นโดย Claude ยังไม่ใช่ข้อมูลตลาด</p>
+</details>
+
+<details class="root" id="career" data-focus>
+<summary>งานประจำและงานเสริมสายซอฟต์แวร์</summary>
+<div class="kids">
+<details class="b plain">
+<summary><span class="ttl">คำตอบสั้น</span></summary>
+<div class="kids"><ul><li>งานประจำ: ประกาศ SA อาวุโสส่วนใหญ่ ฿50–90k, senior .NET ราว ฿85–150k ทางขึ้นที่จ่ายสูงกว่าคือ Solution Architect (สูงสุดราว ฿250k) ซึ่งต้องเพิ่ม AI + Azure</li><li>งานเสริม: เริ่มจากงานใกล้ทักษะ คือวิเคราะห์ออกแบบระบบ / เชื่อมระบบ / automation / ระบบหลังบ้าน แล้วค่อยทำสินค้าขายซ้ำ</li><li>upskill: ออกแบบระบบ AI บน Azure (Azure OpenAI, RAG, security / PDPA) ก่อน แล้วค่อย Semantic Kernel, Python, n8n</li></ul></div>
+</details>
+<details class="b teal">
+<summary><span class="ttl">งานประจำ: ควรได้รายได้เท่าไร</span><span class="tag">ลงแรงเอง</span></summary>
+<div class="kids"><details class="b plain">
+<summary><span class="ttl">เงินเดือน .NET ในไทย (ต่อเดือน)</span></summary>
+<div class="kids"><ul><li>junior ราว ฿25–45k</li><li>mid ราว ฿45–90k</li><li>senior ราว ฿85–150k</li><li>lead / architect ราว ฿120–200k+</li><li>กรุงเทพฯ สูงกว่าเมืองอื่นราว 30–50%</li></ul><p class="note">แหล่งเป็นบริษัทจัดหาคน (Second Talent) ช่วงต่างกันเล็กน้อยระหว่างหน้า ไม่ใช่ข้อมูลทางการ · Payscale ตัวเลขไม่สอดคล้องกัน จึงไม่ใช้</p></div>
+</details><details class="b indigo">
+<summary><span class="ttl">ถ้ามีทักษะ AI + Azure เพิ่ม</span><span class="tag">ต่อยอดได้</span></summary>
+<div class="kids"><ul><li>AI Automation Engineer ฿70–100k (ประสบการณ์ 3–6 ปี, Jobsdb)</li><li>Senior .NET ที่ต้องมี Azure ฿100–120k + โบนัส (Monster)</li><li>Senior Back-End .NET แบบ AI-first ฿55–80k (Jobsdb)</li><li>AI engineer ระดับกลาง ฿110–160k บริษัทไทยเพดานราว ฿150–180k (Nucamp ค่าประมาณ)</li></ul><p class="note">เป็นตัวอย่างประกาศ ไม่ได้ตรวจว่ายังเปิดอยู่</p></div>
+</details><details class="b teal">
+<summary><span class="ttl">ประกาศ SA อาวุโสที่เห็น</span><span class="tag">ตัวอย่างประกาศ</span></summary>
+<div class="kids"><ul><li>TNDS กรุงเทพฯ ฿50–80k (ประกาศ มิ.ย. 2026)</li><li>JobThai บางรัก ฿50–90k (ก.ค. 2025) และ ฿30–80k (ส.ค. 2025)</li><li>Jobsdb: SA ที่ต้องเขียนโปรแกรมด้วย ฿60–70k และ ฿65–75k</li><li>Jobbkk Senior SA เขตสาทร: ตามตกลง</li></ul><p class="note">ตัวอย่างน้อยและบางประกาศเป็นปี 2025 ยังสรุปค่ากลางไม่ได้ · ประกาศ SA + เขียนโค้ดอยู่ต่ำกว่าช่วง senior .NET ของบริษัทจัดหาคน (฿85–150k) แต่เทียบตรง ๆ ไม่ได้</p></div>
+</details>
+<details class="b indigo">
+<summary><span class="ttl">ทางขึ้นที่ตลาดจ่ายสูงกว่า</span><span class="tag">ต่อยอดได้</span></summary>
+<div class="kids"><ul><li>Solution Architect: Michael Page ระบุสูงสุดราว ฿250k ต่อเดือน</li><li>ประกาศ Senior Solution Architect (กรุงเทพฯ, Michael Page) ฿2.4–3.0 ล้านต่อปี ราว ฿200–250k ต่อเดือน</li><li>ค่าเฉลี่ยจากเว็บรวมข้อมูล ราว ฿134–150k ต่อเดือน (TalentUp, Payscale)</li><li>AI engineer ระดับ senior บริษัทข้ามชาติถึง ฿350k, บริษัทไทยเพดานราว ฿150–180k (Nucamp)</li></ul><p class="note">แหล่งเป็นบริษัทจัดหางานและเว็บรวมข้อมูล อาจสูงกว่าตลาดจริง และปนเงินเดือนฐานกับรายได้รวม · ไม่พบตัวเลขเฉพาะ "AI solution" หรือ "business analyst AI"</p></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">อ่านผล</span></summary>
+<div class="kids"><ul><li>ให้ดูแถว senior แล้วเทียบกับเงินเดือนและจำนวนปีประสบการณ์ของแต่ละคน ตัวเลขนี้บอกไม่ได้ว่าต่ำหรือสูงกว่าตลาดสำหรับใคร</li><li>ตำแหน่งที่ต้องทักษะ AI ค่าจ้างสูงกว่าเฉลี่ย 62% (PwC, ทั่วโลก ไม่ใช่เฉพาะไทย)</li></ul></div>
+</details></div>
+</details>
+<details class="b teal">
+<summary><span class="ttl">งานเสริม: ทำอะไรได้บ้าง</span><span class="tag">ลงแรงเอง</span></summary>
+<div class="kids"><details class="b plain">
+<summary><span class="ttl">งานที่ทำได้</span></summary>
+<div class="kids"><ul><li>ฟรีแลนซ์ .NET ใช้ Claude เร่งงาน (ตรงทักษะสูงสุด ได้เงินเร็วสุด)</li><li>รับวิเคราะห์ความต้องการและออกแบบระบบ พร้อมใช้ Claude ร่างเอกสาร</li><li>วางระบบ automation / แชตบอต / เชื่อม API (n8n, Make, Power Automate)</li><li>ระบบหลังบ้านและเชื่อมฐานข้อมูล: Fastwork เริ่ม ฿1,500–5,500 ระดับ ERP/CRM ฿10,000+</li><li>ที่ปรึกษา / ออกแบบระบบให้ธุรกิจเล็ก: Fastwork ฿7,500–12,500</li><li>สอน / คอร์ส: มีคนขายสอน Claude Code ฿4,990 ขายได้ 54 งาน (Fastwork)</li><li>แอป / เครื่องมือ AI แบบสมัครสมาชิก: ช้าแต่โตสูงสุด (Claude ประเมิน)</li></ul><p class="note">ราคา Fastwork เป็นราคาเริ่มต้น ไม่ใช่รายได้จริง</p></div>
+</details><details class="b plain">
+<summary><span class="ttl">ราคาอ้างอิงต่างประเทศ (ต่อชั่วโมง)</span></summary>
+<div class="kids"><ul><li>Senior .NET สัญญา: ค่ากลาง $35 ส่วนใหญ่ $32–58 (Lemon.io)</li><li>ฟรีแลนซ์ราคาต่ำบน goLance: $8–30</li><li>Fiverr หมวด API & Integrations $40–315, Automations & Agents $48–333</li></ul><p class="note">แหล่งเป็นเว็บจัดหาคน / ตลาดงานที่มีส่วนได้เสีย ตัวเลขต่างกันมาก ไม่ใช่ข้อมูล Upwork</p></div>
+</details><details class="b slate">
+<summary><span class="ttl">ก่อนรับงาน</span><span class="tag">ระวัง</span></summary>
+<div class="kids"><ul><li>ตรวจสัญญางานประจำเรื่องการรับงานนอกและทรัพย์สินทางปัญญา</li><li>ถ้าใช้ข้อมูลลูกค้ากับ AI ต้องดู PDPA</li></ul><p class="note">ค้นเรื่องงานนอก / ห้ามแข่งขัน / ลิขสิทธิ์แล้วบางส่วน ดูกิ่ง “เพิ่มรายได้เมื่ออายุ 45 ขึ้นไป” · PDPA ยังไม่ได้ค้น</p></div>
+</details></div>
+</details>
+<details class="b indigo">
+<summary><span class="ttl">งานประจำ: ควร upskill อะไร</span><span class="tag">ต่อยอดได้</span></summary>
+<div class="kids"><details class="b teal">
+<summary><span class="ttl">มุมนักวิเคราะห์ระบบ</span><span class="tag">ใช้ได้ทันที</span></summary>
+<div class="kids"><ul><li>ใช้ AI ช่วยวิเคราะห์ความต้องการและร่างเอกสาร (BRD, use case, ER diagram) ทำได้ทันที</li><li>ออกแบบสถาปัตยกรรมระบบ AI: RAG, สิทธิ์เข้าถึงข้อมูล, security, PDPA</li><li>ประเมินคุณภาพและความเสี่ยงของ AI ในงานองค์กร (human-in-the-loop)</li></ul><p class="note">เป็นการประเมินของ Claude ยังไม่ใช่ข้อมูลตลาด</p></div>
+</details>
+<details class="b indigo">
+<summary><span class="ttl">ลำดับที่แนะนำ</span><span class="tag">ต่อยอดได้</span></summary>
+<div class="kids"><ul><li>1. Azure OpenAI / Azure AI Foundry + Microsoft.Extensions.AI (ใกล้ .NET ที่สุด)</li><li>2. Semantic Kernel / Microsoft Agent Framework</li><li>3. RAG + vector database</li><li>4. Python เบื้องต้น (ทุกประกาศที่อ่านถาม)</li><li>5. n8n / Power Automate / Copilot Studio</li><li>6. ประเมินคุณภาพ AI, PDPA, security</li></ul><p class="note">ลำดับเป็นการประเมินของ Claude</p></div>
+</details><details class="b plain">
+<summary><span class="ttl">ตลาดถามอะไร</span></summary>
+<div class="kids"><ul><li>ประกาศ .NET บน Jobsdb ส่วนใหญ่ขอ C#/ASP.NET/SQL Server ทั่วไป AI ปรากฏเป็นบางงาน (agentic AI)</li><li>Azure OpenAI + Semantic Kernel เป็นข้อบังคับในประกาศต่างประเทศ (สิงคโปร์, itworks.asia)</li><li>ประกาศธนาคารไทยที่เคยอ่าน (LH Bank, RERMMAI, BankX) ขอ Python + RAG + agent</li></ul><p class="note">อ่านจากผลค้นหา ไม่ได้เปิดประกาศเต็ม</p></div>
+</details><details class="b slate">
+<summary><span class="ttl">ใบรับรอง Microsoft</span><span class="tag">ตรวจก่อน</span></summary>
+<div class="kids"><ul><li>AI-102 ปลดระวาง 30 มิ.ย. 2026 สืบทอดโดย AI-103 (Azure AI App and Agent Developer Associate)</li><li>AZ-204 คู่กับ AI-200 (Azure AI Cloud Developer Associate)</li></ul><p class="note">มาจากผลค้นหา ยังไม่ได้ยืนยันบน Microsoft Learn ตรวจก่อนวางแผนสอบ</p></div>
+</details></div>
+</details>
+</div>
+</details>
+
+<details class="root" id="age45" data-focus>
+<summary>เพิ่มรายได้เมื่ออายุ 45 ขึ้นไป</summary>
+<div class="kids">
+<details class="b plain">
+<summary><span class="ttl">คำตอบสั้น</span></summary>
+<div class="kids"><ul><li>รายได้เสริม: ขายประสบการณ์ ที่ปรึกษา / ออกแบบระบบ / เชื่อมระบบ ให้ธุรกิจเล็ก เริ่มจากลูกค้าที่รู้จัก</li><li>ที่ทำงานเดิม: ต่อรองได้หลายทาง ไม่ใช่แค่เงินเดือน เช่น ปรับตำแหน่งไปทาง AI, เวลาทำงานยืดหยุ่น, ขออนุญาตงานเสริมเป็นลายลักษณ์อักษร</li><li>ก่อนทำอะไร: อ่านสัญญาจ้างเรื่องงานนอก ห้ามแข่งขัน และลิขสิทธิ์</li></ul><p class="note">ข้อเสนอเป็นการประเมินของ Claude ยังไม่มีข้อมูลตลาดว่านายจ้างไทยยอมแบบไหน</p></div>
+</details>
+<details class="b teal">
+<summary><span class="ttl">รายได้เสริมที่ใช้ประสบการณ์</span><span class="tag">ลงแรงเอง</span></summary>
+<div class="kids"><ul><li>ที่ปรึกษา / ออกแบบระบบให้ธุรกิจเล็ก: Fastwork ราคาเริ่ม ฿7,500–12,500</li><li>วิเคราะห์ความต้องการ + ร่างเอกสารด้วย Claude</li><li>เชื่อมระบบ / ระบบหลังบ้าน / automation</li><li>รายเดือน (retainer) ดูแลระบบให้ลูกค้าเดิม ดีกว่างานครั้งเดียว</li><li>ให้ที่ทำงานเดิมเป็นลูกค้าคนแรก (เสนอเป็นงานที่ปรึกษาแยก)</li></ul><p class="note">ราคา Fastwork เป็นราคาเริ่มต้น ไม่ใช่รายได้จริง · ลูกค้าจ่ายเพื่อผลลัพธ์ ไม่ใช่แค่ใช้เครื่องมือเป็น (Upwork) · ส่วนที่เหลือเป็นการประเมินของ Claude</p></div>
+</details>
+<details class="b indigo">
+<summary><span class="ttl">ต่อรองกับที่ทำงานเดิม</span><span class="tag">ต่อยอดได้</span></summary>
+<div class="kids">
+<details class="b plain">
+<summary><span class="ttl">สิ่งที่ขอได้ (นอกจากเงินเดือน)</span></summary>
+<div class="kids"><ul><li>โบนัส กองทุนสำรองเลี้ยงชีพ hybrid วันลา (The Standard แนะนำให้ดูผลตอบแทนทั้งหมด)</li><li>ปรับบทบาทไปทาง AI: เสนอเป็นคนนำ AI เข้าทีม พร้อมวัดผล เช่น เวลาที่ประหยัด</li><li>ทำงานจากที่บ้าน / ลดชั่วโมง เพื่อมีเวลารับงานเสริม</li><li>หนังสืออนุญาตงานเสริม ระบุขอบเขตที่ทำได้</li><li>สัญญาที่ปรึกษาแยก ให้บริษัทเป็นลูกค้า</li></ul><p class="note">บทบาท AI / ลดชั่วโมง / สัญญาที่ปรึกษา เป็นไอเดียของ Claude ไม่พบข้อมูลว่าในไทยทำกันบ่อยแค่ไหน</p></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">เตรียมตัว</span></summary>
+<div class="kids"><ul><li>หาค่าตลาดของตำแหน่งก่อน (ดูกิ่ง “งานประจำ: ควรได้รายได้เท่าไร”)</li><li>เตรียมผลงานที่วัดผลได้</li><li>ใช้ AI ช่วยร่างอีเมล ซ้อมตอบ จัดลำดับผลงาน (UMGC) แต่ตรวจข้อมูลซ้ำ เพราะ AI อาจผิดหรือมีอคติ (Harvard PON)</li></ul></div>
+</details>
+<details class="b slate">
+<summary><span class="ttl">ระวัง</span><span class="tag">ระวัง</span></summary>
+<div class="kids"><ul><li>เรียกว่า “ฟรีแลนซ์” แต่ถ้ามีเวลาเข้า-ออก อยู่ใต้การสั่งการ อาจถือเป็นสัญญาจ้างแรงงาน (ตัวอย่างที่ปรึกษากฎหมายบน Legardy)</li></ul><p class="note">เป็นความเห็นในกรณีเดียว ไม่ใช่คำตัดสิน ถ้าจะทำสัญญาที่ปรึกษาแยก ควรให้ทนายดู</p></div>
+</details>
+</div>
+</details>
+<details class="b slate">
+<summary><span class="ttl">กฎก่อนรับงานเสริม</span><span class="tag">ตรวจก่อน</span></summary>
+<div class="kids">
+<details class="b plain">
+<summary><span class="ttl">ห้ามแข่งขัน (non-compete)</span></summary>
+<div class="kids"><ul><li>ไทยบังคับใช้ได้ ภายใต้ พ.ร.บ.คุ้มครองแรงงาน ม.14/1 และ พ.ร.บ.ข้อสัญญาที่ไม่เป็นธรรม ถ้าปกป้องประโยชน์ที่ชอบธรรมและไม่เกินกว่าเหตุ</li><li>ศาลฎีกาเคยรับรอง 24 เดือน (ไม่ระบุพื้นที่) และ 5 ปีในกรณีกรรมการผู้จัดการ</li><li>ตำแหน่งที่ไม่ได้เข้าถึงความลับ มักบังคับยากกว่า</li><li>ข้อห้ามชักชวนลูกค้า (non-solicit) ศาลมักบังคับให้ง่ายกว่า</li></ul><p class="note">Tilleke &amp; Gibbins (บทความกฎหมาย ผ่านผลค้นหา ไม่ได้เปิดคำพิพากษา) · ร่างแก้ พ.ร.บ.คุ้มครองแรงงานผ่านวุฒิสภา ก.ย. 2025 รอประกาศ ยังไม่ได้ตรวจสถานะล่าสุด</p></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">ลิขสิทธิ์งานที่ทำ</span></summary>
+<div class="kids"><ul><li>พ.ร.บ.ลิขสิทธิ์ ม.9: งานที่ลูกจ้างสร้างในการจ้างงาน ตกเป็นของลูกจ้าง เว้นแต่ตกลงเป็นหนังสืออย่างอื่น (Tilleke)</li><li>ต้องดูสัญญาจ้างว่าตกลงโอนให้บริษัทไว้หรือไม่</li><li>ไม่ใช้เวลา อุปกรณ์ หรือข้อมูลของบริษัททำงานเสริม (SHRM)</li></ul><p class="note">แหล่งกฎหมายต่างกันเล็กน้อย และยังไม่ได้เปิดตัวบทปัจจุบัน (กฎหมายแก้ไขหลายครั้ง) ตรวจที่ IP Thailand / WIPO Lex ก่อนอ้างอิง</p></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">นโยบายบริษัทเรื่องงานเสริม</span></summary>
+<div class="kids"><ul><li>สหรัฐ 2023 (Capterra): HR 45% บอกไม่มีนโยบายงานเสริม และ 54% มีท่าทีเชิงบวก</li><li>งานที่ปรึกษาก็นับเป็นงานเสริมตามนโยบาย</li></ul><p class="note">เป็นข้อมูลสหรัฐ ไม่ใช่ไทย · ยังไม่ได้อ่านข้อบังคับของบริษัทใดเลย</p></div>
+</details>
+</div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">อายุ 45 ขึ้นไปในตลาดไทย</span></summary>
+<div class="kids"><ul><li>ไทยไม่มีกฎหมายห้ามเลือกปฏิบัติเรื่องอายุในการจ้างงานโดยเฉพาะ (Rajah &amp; Tann)</li><li>ผลสำรวจ Michael Page ไทย: อายุเป็นเรื่องที่พนักงานให้ความสำคัญสูงสุดด้าน DE&amp;I แต่ส่วนน้อยที่รายงานว่าเจอจริง</li><li>ผลสำรวจที่ Thairath อ้างอิง: กลุ่ม 45–54 ปี ถูกจ้างเพียง 35% (55–65 ปี 13%)</li><li>นายจ้างมักมองว่าคนอายุมากเรียนรู้ AI / ซอฟต์แวร์ช้า (Thairath)</li><li>ประกาศงานที่ระบุเพดานอายุยังเห็นทั่วไป</li></ul><p class="note">ไม่พบข้อมูลเฉพาะสาย IT / developer อายุ 40+ ในไทย · Thairath อ่านจากสรุปผลค้นหา ไม่ได้เปิดบทความเต็ม · ข้อได้เปรียบเมื่อต่อรองที่เดิม: นายจ้างรู้ผลงานแล้ว ไม่ต้องผ่านด่านคัดอายุ (การประเมินของ Claude)</p></div>
+</details>
+</div>
+</details>
+
+<details class="root" id="gh-skills" data-focus>
+<summary>Skills บน GitHub<span class="upd">ใหม่</span></summary>
+<div class="kids">
+<details class="b plain">
+<summary><span class="ttl">คำตอบสั้น</span></summary>
+<div class="kids"><ul><li>skills คือชุดคำสั่งสำเร็จรูป (ไฟล์ SKILL.md) ที่ Claude Code โหลดไปใช้ วางไว้ในโฟลเดอร์ .claude/skills/ ของโปรเจกต์หรือเครื่อง</li><li>ช่วยทำงาน: ของทางการมีชุดเอกสาร (docx, pdf, pptx, xlsx), ออกแบบหน้าเว็บ, ทดสอบเว็บ, สร้าง MCP server</li><li>หารายได้: ไม่พบ skill ที่ทำเงินตรง ๆ ที่เห็นส่วนใหญ่เป็นชุดสาย SEO / การตลาด ใช้เป็นเครื่องมือรับงานได้</li><li>น่าจะใช้กับงานได้: mcp-builder, frontend-design, content / SEO (การประเมินของ Claude)</li></ul><p class="note">อ่านจากผลค้นหา เปิดอ่านหัว SKILL.md ของ repo ทางการครบทุกตัวแล้ว และอ่านละเอียด mcp-builder, frontend-design, webapp-testing · ตัวอื่นๆ (ชุด SEO ของคนอื่น) ยังไม่ได้เปิดอ่าน</p></div>
+</details>
+<details class="b teal">
+<summary><span class="ttl">ลิสต์รวม skills</span><span class="tag">แหล่งเริ่มต้น</span></summary>
+<div class="kids"><ul><li>anthropics/skills: ของทางการ มีตัวอย่างและชุดเอกสาร</li><li>travisvn/awesome-claude-skills: ลิสต์คัดสรร มีวิธีเขียนและทดสอบ skill</li><li>ComposioHQ/awesome-claude-skills: ลิสต์ skills, plugin และ workflow เชื่อมแอป</li><li>BehiSecc/awesome-claude-skills: ลิสต์แยกหมวด</li><li>rohitg00/awesome-claude-code-toolkit: ชุดใหญ่ ใช้กับเอเจนต์อื่นได้ด้วย</li><li>ติดตั้งชุดทางการ: /plugin marketplace add anthropics/skills</li></ul><p class="note">เว็บรวมบางแห่งอ้างว่ามี skills เกือบหมื่นตัว ดูเหมือนสร้างอัตโนมัติ คุณภาพไม่แน่นอน · ยังไม่ได้ตรวจจำนวนดาวหรือว่ายังมีคนดูแลอยู่ไหม</p></div>
+</details>
+<details class="b teal">
+<summary><span class="ttl">ช่วยทำงาน</span><span class="tag">ใช้ได้ทันที</span></summary>
+<div class="kids"><ul><li>เอกสาร (docx, pdf, pptx, xlsx): ทำเอกสารและสไลด์ส่งลูกค้า</li><li>frontend-design, webapp-testing: ทำหน้าเว็บ และทดสอบเว็บอัตโนมัติ</li><li>mcp-builder: สร้างตัวเชื่อม Claude กับระบบอื่น ใกล้งานเชื่อมระบบ</li><li>skill-creator: สร้าง skill ของตัวเอง เหมือน end-work ในโปรเจกต์นี้</li></ul><p class="note">อ่านจาก repo ทางการแล้ว (28 พ.ย. 2026): มี 19 skills ทั้งชุดเอกสารและตัวอย่างใช้ Apache 2.0 ตาม README และไฟล์ LICENSE.txt ที่เปิดดู · repo ระบุว่าเป็นตัวอย่างเพื่อการเรียนรู้ ต้องทดสอบเองก่อนใช้งานจริง · รายละเอียดเต็มดู data/skills-github.md</p></div>
+</details>
+<details class="b indigo">
+<summary><span class="ttl">ใช้หารายได้เสริม</span><span class="tag">ต่อยอดได้</span></summary>
+<div class="kids"><ul><li>infrasity-labs/dev-gtm-claude-skills: SEO / GEO และการตลาดสาย developer มี pipeline เขียนบทความ ค้นหัวข้อ เขียน SEO รีวิว (MIT)</li><li>OpenClaudia: อ้างว่ามี 69+ skills เช่น SEO audit, copywriting, content brief</li><li>Composio มีบทความรวม marketing skills สำหรับ Claude Code</li><li>ทางใช้หารายได้: รับทำ MCP / เชื่อมระบบ, ทำเว็บให้ธุรกิจเล็ก, เขียนบทความเทคนิค (การประเมินของ Claude)</li></ul><p class="note">จำนวนและความสามารถเป็นข้อมูลที่เจ้าของ repo บอกเอง · ไม่พบข้อมูลรายได้จริงจากการใช้ skills เหล่านี้ · ใบอนุญาตตรวจเฉพาะตัวที่ผลค้นหาระบุ</p></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">ที่เห็นบนโซเชียล</span><span class="upd">ใหม่</span></summary>
+<div class="kids">
+<details class="b teal">
+<summary><span class="ttl">เรื่องที่เห็นบ่อย: ตัดต่อวิดีโอด้วย Claude</span></summary>
+<div class="kids"><ul><li>บทความภาษาไทย: Marketing Oops! สอนตั้งค่า Claude Code ให้ใส่ซับไทยและทำโมชั่นกราฟิก</li><li>ชุด skill โอเพนซอร์สสำหรับวิดีโอ: Tella (ตัดช่วงเงียบ ทำคลิปไฮไลต์ เพิ่มซูม)</li><li>บทสอน: Kapwing</li><li>ผู้ใช้รายงาน: คุณภาพภาพอาจลดตอน render ต้องสั่งให้คงความละเอียดต้นฉบับ และซับต้องตรวจแก้เอง</li><li>“120 คำสั่งลัด AI” ที่เห็นบนโซเชียล: ยังไม่พบต้นฉบับ น่าจะเป็นชุดคำสั่ง (prompt) ไม่ใช่ SKILL.md (การประเมินของ Claude)</li></ul><p class="note">รู้เนื้อหาโพสต์บน Instagram แค่หน้าปกจากภาพหน้าจอ ไม่ได้เปิดดูโพสต์ · ผลค้นหาไม่ยืนยันว่าทุกเครื่องมือฟรีทั้งหมด ตรวจเงื่อนไขของแต่ละตัวก่อนใช้</p></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">ที่ถูกพูดถึงมากโดยรวม</span></summary>
+<div class="kids"><ul><li>ออกแบบเว็บ (frontend-design) ถูกเรียกว่าเป็นหมวดยอดนิยมที่สุด</li><li>สเปรดชีต (xlsx), ทดสอบเว็บด้วย Playwright, งาน content / SEO, browser automation</li><li>skill สร้าง MCP server ก็อยู่ในลิสต์ที่ค้นเจอ</li></ul><p class="note">อ่านจากบทความรวมลิสต์ (BGR, Firecrawl) ใช้เกณฑ์และวันที่ต่างกัน หลายหน้าเป็นเว็บการตลาด ตัวเลขติดตั้งและดาวยังไม่ได้ตรวจกับต้นทาง</p></div>
+</details>
+<details class="b slate">
+<summary><span class="ttl">คำโฆษณารายได้ในโพสต์</span><span class="tag">ระวัง</span></summary>
+<div class="kids"><ul><li>ปกโพสต์ที่เห็นมีข้อความแนว “= $600/day” (ยังไม่ได้ตรวจว่าจริงหรือไม่)</li><li>กรณีที่ค้นเจอ: ช่อง Shorts “$16,567 ต่อเดือน” คำนวณจากสมมติฐานว่ามีราว 4 ล้านวิวต่อเดือน (YouMind)</li><li>แหล่งอื่นรายงานว่าประมาณการรายได้จากแพลตฟอร์มของช่องนั้นราว $200 ต่อเดือน</li><li>คู่มือนั้นเองบอกว่าเงินจริงมาจากข้อเสนอหลังบ้าน ไม่ใช่ยอดวิว</li><li>skill บางตัวถูกติดธงว่าน่าสงสัย (ClawHub) อ่านโค้ดก่อนติดตั้ง</li></ul><p class="note">ตัวเลขรายได้เป็นตัวอย่างโฆษณา ยังพิสูจน์ไม่ได้ · ไม่พบประกาศเตือนจาก Anthropic หรือหน่วยงานคุ้มครองผู้บริโภคโดยตรงในผลค้นหานี้ (ไม่ได้แปลว่าไม่มี) · ดูข้อควรระวังเรื่องคอร์สสัญญารายได้ก้อนโตที่กิ่ง “ความเสี่ยง”</p></div>
+</details>
+<details class="b indigo">
+<summary><span class="ttl">ทางใช้หารายได้</span><span class="tag">ต่อยอดได้</span></summary>
+<div class="kids"><ul><li>รับตัดต่อ / ทำคลิปสั้นให้ธุรกิจเล็ก โดยใช้ทักษะสคริปต์และ FFmpeg ช่วย</li><li>ทำเป็นบริการรายเดือนแทนงานครั้งเดียว</li></ul><p class="note">เป็นการประเมินของ Claude ยังไม่ได้ค้นราคางานตัดต่อวิดีโอบน Fastwork หรือข้อมูลตลาดไทย</p></div>
+</details>
+</div>
+</details>
+<details class="b slate">
+<summary><span class="ttl">ก่อนติดตั้ง</span><span class="tag">ระวัง</span></summary>
+<div class="kids"><ul><li>เปิดอ่าน SKILL.md และโฟลเดอร์ scripts/ ก่อนติดตั้งของคนอื่น</li><li>ไม่ใช้ข้อมูลลูกค้าหรือความลับบริษัทกับ skill ที่ไม่รู้ที่มา (การประเมินของ Claude)</li><li>ถ้าใช้รับงานเสริม ตรวจสัญญาจ้างก่อน ดูกิ่ง “เพิ่มรายได้เมื่ออายุ 45 ขึ้นไป”</li></ul></div>
+</details>
+</div>
+</details>
+
+<details class="root">
+<summary>AI ทำอะไรได้</summary>
+<div class="kids">
+<details class="b plain">
+<summary><span class="ttl">เขียนและเรียบเรียง</span></summary>
+<div class="kids"><ul><li>เขียนบทความ / โพสต์</li><li>สรุปเอกสาร</li><li>แปลภาษา</li><li>ร่างอีเมล</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">เขียนโค้ด</span></summary>
+<div class="kids"><ul><li>เขียนและอธิบายโค้ด</li><li>หาและแก้บั๊ก</li><li>เขียนเทสต์</li><li>เขียนเอกสารระบบ</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">วิเคราะห์ข้อมูล</span></summary>
+<div class="kids"><ul><li>อ่านตารางและเอกสาร</li><li>สรุปตัวเลข</li><li>ทำกราฟ</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">สร้างสื่อ</span></summary>
+<div class="kids"><ul><li>ภาพ</li><li>วิดีโอ</li><li>เสียง</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">ค้นคว้า</span></summary>
+<div class="kids"><ul><li>ค้นเว็บ</li><li>เปรียบเทียบตัวเลือก</li><li>ทำรายงานพร้อมแหล่งที่มา</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">ทำงานแทน (agent)</span></summary>
+<div class="kids"><ul><li>วางแผนและทำหลายขั้นตอน</li><li>ใช้เครื่องมือและเชื่อมแอป</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">ข้อควรระวัง</span><span class="tag">ข้อจำกัด</span></summary>
+<div class="kids"><ul><li>ผิดพลาดได้ ต้องตรวจ</li></ul></div>
+</details>
+</div>
+</details>
+
+<details class="root">
+<summary>AI กับการหารายได้</summary>
+<div class="kids">
+<details class="b plain">
+<summary><span class="ttl">ตัวเลข</span></summary>
+<div class="kids"><ul><li>ตำแหน่งที่ต้องทักษะ AI ค่าจ้างสูงกว่าเฉลี่ย 62% (PwC, 27 ประเทศ)</li><li>ฟรีแลนซ์ที่ทำงาน AI บน Upwork ได้ต่อชั่วโมงสูงกว่า 34%</li><li>งานซับซ้อนที่ใช้ AI รายได้ต่อสัญญาเพิ่ม 45% ต่อปี (Upwork)</li><li>ความต้องการทักษะที่ระบุ AI เพิ่ม 109% ต่อปี (Upwork)</li><li>54% ของคนทำงาน gig ในสหรัฐเคยได้เงินจาก AI (Adobe, สำรวจ 1,010 คน)</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">โอกาส</span></summary>
+<div class="kids"><ul><li>AI integration ต้องการเพิ่ม 178% ต่อปี (Upwork)</li><li>วิดีโอด้วย AI ต้องการเพิ่ม 329% ต่อปี (Upwork)</li><li>ลูกค้าจ่ายเพื่อผลลัพธ์ ไม่ใช่แค่ใช้เครื่องมือเป็น</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">ประเภทของรายได้</span></summary>
+<div class="kids">
+<details class="b teal">
+<summary><span class="ttl">ลงแรงเอง</span><span class="tag">active</span></summary>
+<div class="kids"><ul><li>รับงานวางระบบ / แชตบอต</li><li>ฟรีแลนซ์ .NET ใช้ AI เร่งงาน</li><li>ที่ปรึกษา AI ให้ธุรกิจเล็ก</li></ul></div>
+</details>
+<details class="b indigo">
+<summary><span class="ttl">ทรัพย์สินทำงานแทน</span><span class="tag">ลงแรงก่อน แล้วขายซ้ำ</span></summary>
+<div class="kids"><ul><li>เทมเพลต / คอร์ส / อีบุ๊ก</li><li>แอป / เครื่องมือ AI แบบสมัครสมาชิก</li><li>ค่าอนุญาตใช้งาน (license)</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">รูปแบบเงินเข้า</span></summary>
+<div class="kids"><ul><li>ครั้งเดียวต่อโปรเจกต์</li><li>รายเดือน (retainer / สมัครสมาชิก)</li><li>ขายซ้ำได้ (สินค้าดิจิทัล)</li></ul></div>
+</details>
+</div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">ข้อมูลในไทย</span></summary>
+<div class="kids"><ul><li>เงินเดือน AI engineer: junior 25–35k, กลาง–อาวุโส 70–130k บาท/เดือน (Jobsdb)</li><li>ตำแหน่งชื่อเดียวกัน ช่วงกว้าง 65k ถึง 280k+ ตามบริษัท (Nucamp ค่าประมาณ)</li><li>งานเสี่ยงสูงในไทยราว 15%: ธุรการ ค้าปลีก บริการลูกค้า (Bangkok Bank อ้าง PwC)</li><li>งานเขียนตื้น ๆ เสี่ยงถูกแทน คอนเทนต์เชิงลึกยังมีค่า (OFM บทความ ไม่ใช่ผลสำรวจ)</li><li>Fastwork ค้นหา “แชทบอท”: 943 งาน (ดู 28 พ.ย. 2026)</li><li>ราคาเริ่มต้นส่วนใหญ่ ฿1,500–5,000 สูงสุดที่เห็น ฿15,000</li><li>คนขายดีสุดในหน้าแรก: ขายได้ 108 งาน (รีวิว 83) ส่วนใหญ่ขายได้ 1–15</li><li>“ระบบหลังบ้าน” 5,345 งาน: เริ่มต้นส่วนใหญ่ ฿1,500–5,500 ระดับ ERP/CRM ฿10,000 ขึ้นไป</li><li>“automation” 2,682 งาน: งาน n8n/Make เริ่ม ฿500–2,500 ที่ปรึกษา/ออกแบบระบบ ฿7,500–12,500</li><li>มีคนขาย “สอน Claude Code / AI agent” แล้ว: ฿4,990 ขายได้ 54 รีวิว 42</li><li>งาน C# / ASP.NET ที่เห็น: เริ่ม ฿3,000 ขายได้ 39 (มีน้อย)</li><li>สอน Python เริ่ม ฿300–1,000 ราคาต่ำมาก</li><li>ราคาเริ่มต้น ไม่ใช่รายได้จริง จำนวนที่ขายได้ไม่บอกช่วงเวลา</li><li>ไม่พบ: รายได้ฟรีแลนซ์ไทยที่ใช้ AI (แค่ราคางาน)</li></ul></div>
+</details>
+<details class="b plain" data-focus>
+<summary><span class="ttl">ทักษะที่ตลาดไทยถาม</span></summary>
+<div class="kids">
+<details class="b plain">
+<summary><span class="ttl">งานที่เห็นใน Jobsdb</span></summary>
+<div class="kids"><ul><li>“ai automation” 372 งาน (28 พ.ย. 2026)</li><li>AI Automation Engineer ฿70–100k (ประสบการณ์ 3–6 ปี)</li><li>AI Automation Consultant (สัญญา 1 ปี) ฿45–50k</li><li>งาน C# .NET ทั่วไป ฿28–40k (ตัวอย่างที่เห็น 1 งาน)</li></ul></div>
+</details>
+<details class="b teal">
+<summary><span class="ttl">ทักษะที่เจอซ้ำใน 3 ประกาศ</span></summary>
+<div class="kids"><ul><li>Python + REST API + SQL</li><li>LLM API, RAG, AI agent (tool calling, MCP)</li><li>Workflow: n8n / Make / Power Automate / Copilot Studio</li><li>Git, Docker, CI/CD, cloud (Azure / AWS)</li><li>ประเมินผล AI, human-in-the-loop, PDPA / security</li></ul></div>
+</details>
+<details class="b indigo">
+<summary><span class="ttl">ทักษะที่มักมีอยู่แล้ว</span><span class="tag">ต่อยอดได้</span></summary>
+<div class="kids"><ul><li>C# / .NET และ SQL Server</li><li>API และการเชื่อมระบบ</li><li>deploy ระบบจริงในองค์กร</li></ul></div>
+</details>
+<details class="b slate">
+<summary><span class="ttl">น่าจะต้องเสริม</span><span class="tag">ช่องว่าง</span></summary>
+<div class="kids"><ul><li>Python (ทุกประกาศถาม)</li><li>RAG + vector database</li><li>agent framework (LangChain / LangGraph)</li><li>n8n หรือ Power Automate</li><li>วิธีทดสอบ / ประเมินคุณภาพ AI</li></ul></div>
+</details>
+<p class="note">อ่านจาก 3 ประกาศ (LH Bank, RERMMAI, BankX) ส่วนช่องว่างเป็นการประเมินของ Claude</p>
+</div>
+</details>
+<details class="b plain" data-focus>
+<summary><span class="ttl">เส้นทาง .NET + AI</span><span class="tag">ใหม่</span></summary>
+<div class="kids">
+<details class="b indigo">
+<summary><span class="ttl">เครื่องมือฝั่ง .NET</span><span class="tag">ต่อยอดได้</span></summary>
+<div class="kids"><ul><li>Microsoft.Extensions.AI: ชั้นพื้นฐาน เรียก AI ผ่าน IChatClient (Microsoft แนะนำเป็นจุดเริ่มต้น)</li><li>Semantic Kernel: เพิ่ม agent, plugin, prompt template</li><li>Microsoft Agent Framework: ชั้นสำหรับงานหลายขั้นตอนและหลาย agent (รุ่นต่อจาก Semantic Kernel และ AutoGen)</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">ตลาดงานที่เห็น</span></summary>
+<div class="kids"><ul><li>Jobsdb: Senior Back-End (.NET + AI-first) ฿55–80k</li><li>Monster: Senior .NET ที่ต้องมี Azure ฿100–120k + โบนัส</li><li>ค่ากลางที่ประเมิน Senior .NET ฿90–130k, Azure ช่วยดันขึ้น (แหล่งเป็นบริษัทจัดหางาน)</li><li>ยังไม่พบประกาศไทยที่ระบุ .NET + Azure OpenAI ตรง ๆ</li></ul></div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">ภาพรวมโลก</span></summary>
+<div class="kids"><ul><li>ประกาศที่ต้องมี AI literacy เพิ่ม 70%+ ต่อปี (LinkedIn)</li><li>ตลาด dev โดยรวมเล็กกว่า 4 ปีก่อน</li><li>ตำแหน่ง AI engineer ว่างนานมัธยฐาน 74 วัน (Stack Overflow)</li></ul></div>
+</details>
+<p class="note">ยังไม่มีข้อมูลยืนยันว่าตลาดไทยถาม Semantic Kernel หรือ Microsoft.Extensions.AI โดยเฉพาะ</p>
+</div>
+</details>
+<details class="b plain">
+<summary><span class="ttl">ความเสี่ยง</span><span class="tag">ระวัง</span></summary>
+<div class="kids"><ul><li>งานง่าย ๆ ค่าตอบแทนต่อสัญญาลดลง 13% (Upwork)</li><li>การหาลูกค้ายังเป็นส่วนที่ยาก</li><li>คอร์สที่สัญญารายได้ก้อนโตมักหลอกลวง (FTC)</li><li>ตัวเลข % ส่วนใหญ่เป็นของสหรัฐและทั่วโลก ข้อมูลไทยมีน้อย</li></ul></div>
+</details>
+<details class="b plain" data-focus>
+<summary><span class="ttl">ข้อสรุป</span></summary>
+<div class="kids"><ul><li>ขายระบบหรือผลลัพธ์ที่ซับซ้อน ไม่ใช่งานง่าย ๆ</li><li>เริ่มจากลูกค้าที่รู้จักก่อน</li><li>แหล่งข้อมูล: PwC, Upwork, Adobe, FTC</li></ul></div>
+</details>
+</div>
+</details>
+
+<p class="note">ตัวอย่างทั่วไป ไม่ใช่รายชื่อแพลตฟอร์มล่าสุด</p>
+</main>
+<script>
+(function(){
+  var MARK='.mine,.goal,[data-focus]';
+  function setAll(open){
+    document.querySelectorAll('details').forEach(function(d){
+      d.open=open;
+    });
+  }
+  document.getElementById('open-all').addEventListener('click',function(){setAll(true);});
+  document.getElementById('close-all').addEventListener('click',function(){setAll(false);});
+
+  // โหมดเฉพาะที่สนใจ: คงไว้เฉพาะกิ่งที่มี จุดเน้น / เป้าหมาย หรือติด data-focus
+  var btn=document.getElementById('focus-toggle');
+  var saved=null;
+  function applyFocus(on){
+    var all=document.querySelectorAll('main details');
+    if(on){
+      saved=[];
+      all.forEach(function(d){
+        saved.push([d,d.open]);
+        var keep=d.closest('[data-focus]')||d.querySelector(MARK);
+        if(keep){d.open=true;}else{d.classList.add('fo-hide');}
+      });
+      document.querySelectorAll('main li').forEach(function(li){
+        if(li.closest('[data-focus]'))return;
+        if(!li.matches('.mine,.goal'))li.classList.add('fo-hide');
+      });
+    }else{
+      document.querySelectorAll('.fo-hide').forEach(function(e){e.classList.remove('fo-hide');});
+      if(saved){saved.forEach(function(x){x[0].open=x[1];});}
+      saved=null;
+    }
+    btn.setAttribute('aria-pressed',on?'true':'false');
+  }
+  btn.addEventListener('click',function(){
+    applyFocus(btn.getAttribute('aria-pressed')!=='true');
+  });
+})();
+</script>
+</body>
+</html>

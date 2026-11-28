@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>สมุดค้นคว้า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#F4F6F8; --chip:#FFFFFF; --line:#C3CDD7; --ink:#14202B; --muted:#4A5968;
+  --t-bg:#E3F4F1; --t-ic:#0F766E; --t-tx:#0B5C55;
+  --i-bg:#ECEAFB; --i-ic:#4338CA; --i-tx:#3730A3;
+  --font:'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#0F1720; --chip:#17212C; --line:#3A4B5F; --ink:#E8EDF2; --muted:#A3B0BD;
+    --t-bg:#123B38; --t-ic:#5EEAD4; --t-tx:#99F6E4;
+    --i-bg:#2A2866; --i-ic:#A5B4FC; --i-tx:#C7D2FE;
+  }
+}
+html{font-size:90%}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;-webkit-text-size-adjust:100%}
+main{max-width:45rem;margin:0 auto;padding:1.75rem 1rem 3rem;display:flex;flex-direction:column;gap:1.25rem}
+h1{margin:0;font-size:1.75rem;line-height:1.3;font-weight:700;text-wrap:balance}
+.lead{margin:0.25rem 0 0;color:var(--muted);font-size:1rem;text-wrap:balance}
+.nav{display:flex;flex-direction:column;gap:0.75rem}
+.nav a{display:block;min-height:3rem;padding:0.875rem 1rem;border:1px solid var(--line);border-radius:0.75rem;text-decoration:none;color:var(--ink);background:var(--chip);border-left:0.375rem solid var(--t-ic)}
+.nav a.alt{border-left-color:var(--i-ic)}
+.nav b{display:block;font-size:1.125rem;font-weight:600}
+.nav span{display:block;font-size:0.875rem;color:var(--muted)}
+.nav a:focus-visible{outline:2px solid var(--t-ic);outline-offset:2px}
+@media (min-width:600px){h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>สมุดค้นคว้า</h1>
+<p class="lead">ค้นคว้าหัวข้อที่อยากรู้ แล้วนำเสนอเป็นแผนที่ความคิด</p>
+</header>
+<nav class="nav" aria-label="หน้าในสมุด">
+<a href="mm/"><b>แผนที่รายได้</b><span>mind map: รายได้มาจากไหน, งานประจำและงานเสริม, Skills บน GitHub</span></a>
+<a href="sum/" class="alt"><b>สรุป: รายได้เสริมจาก AI</b><span>สรุปเป็นลำดับชั้น พร้อมแหล่งข้อมูลและสิ่งที่ยังไม่ได้ตรวจ</span></a>
+<a href="skills/"><b>Skills บน GitHub</b><span>สรุป 19 skills ของ anthropics/skills และตัวที่ใช้กับงานได้</span></a>
+</nav>
+</main>
+</body>
+</html>
